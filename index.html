@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTT Bharat — A Mission for Powerful Bharat</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF9933;
+    --white: #F5F5F0;
+    --green: #138808;
+    --navy: #000080;
+    --purple: #6B2FD9;
+    --purple2: #9B59B6;
+    --dark: #080810;
+    --darker: #04040A;
+    --ashoka: #FFFFFF;
+    --gold: #FFD700;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body {
+    background: var(--darker);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--saffron);
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--saffron);
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* Background grid */
+  body::before {
+    content:'';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,153,51,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,153,51,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,153,51,0.08);
+    backdrop-filter: blur(20px);
+    background: rgba(4,4,10,0.7);
+  }
+
+  /* ANIMATED OTT LOGO */
+  .logo-wrap {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .ott-logo-3d {
+    position: relative;
+    width: 64px; height: 64px;
+    perspective: 400px;
+  }
+
+  .logo-inner {
+    width: 100%; height: 100%;
+    border-radius: 16px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: logoFloat 4s ease-in-out infinite, logoSpin 12s linear infinite;
+    background: var(--dark);
+    border: 1.5px solid rgba(255,153,51,0.3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .logo-inner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(107,47,217,0.4), rgba(255,153,51,0.2), rgba(19,136,8,0.3));
+    animation: logoGlow 3s ease-in-out infinite alternate;
+  }
+
+  .logo-text-ott {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    position: relative; z-index: 2;
+    background: linear-gradient(180deg, #9B59B6 0%, #6B2FD9 40%, #FF9933 60%, #138808 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .logo-chakra {
+    position: absolute;
+    width: 14px; height: 14px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+    bottom: 6px; right: 6px;
+  }
+  .logo-chakra::before {
+    content: '';
+    position: absolute; inset: 2px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  @keyframes logoFloat {
+    0%,100%{transform: translateY(0) rotateX(0deg) rotateY(0deg);}
+    25%{transform: translateY(-4px) rotateX(5deg) rotateY(5deg);}
+    75%{transform: translateY(4px) rotateX(-5deg) rotateY(-5deg);}
+  }
+  @keyframes logoSpin {
+    0%{box-shadow: 0 0 20px rgba(107,47,217,0.4);}
+    33%{box-shadow: 0 0 30px rgba(255,153,51,0.5);}
+    66%{box-shadow: 0 0 20px rgba(19,136,8,0.4);}
+    100%{box-shadow: 0 0 20px rgba(107,47,217,0.4);}
+  }
+  @keyframes logoGlow {
+    0%{opacity:0.6;}100%{opacity:1;}
+  }
+  @keyframes spin {
+    from{transform: rotate(0deg);}to{transform: rotate(360deg);}
+  }
+
+  .logo-name {
+    display: flex; flex-direction: column;
+    gap: 1px;
+  }
+  .logo-name-ott {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, #9B59B6, #FF9933, #138808);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  .logo-name-bharat {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(245,245,240,0.5);
+    text-transform: uppercase;
+  }
+  @keyframes shimmer {
+    0%,100%{filter: brightness(1);}
+    50%{filter: brightness(1.4);}
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.5);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 3D rotating rings in BG */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    pointer-events: none;
+    animation: ringRotate var(--dur, 20s) linear infinite;
+    opacity: 0.12;
+  }
+  .ring:nth-child(1){width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:var(--saffron);--dur:18s;transform-style:preserve-3d;animation:ringTilt1 18s linear infinite;}
+  .ring:nth-child(2){width:900px;height:900px;top:50%;left:50%;border-color:var(--purple);--dur:25s;transform:translate(-50%,-50%);animation:ringTilt2 25s linear infinite;}
+  .ring:nth-child(3){width:500px;height:500px;top:50%;left:50%;border-color:var(--green);--dur:15s;transform:translate(-50%,-50%);animation:ringTilt3 15s linear infinite;}
+
+  @keyframes ringTilt1{0%{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(0deg);}100%{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(360deg);}}
+  @keyframes ringTilt2{0%{transform:translate(-50%,-50%) rotateX(60deg) rotateY(20deg) rotateZ(0deg);}100%{transform:translate(-50%,-50%) rotateX(60deg) rotateY(20deg) rotateZ(-360deg);}}
+  @keyframes ringTilt3{0%{transform:translate(-50%,-50%) rotateX(80deg) rotateZ(0deg);}100%{transform:translate(-50%,-50%) rotateX(80deg) rotateZ(360deg);}}
+
+  /* Floating particles */
+  .particles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    animation: floatUp var(--dur) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%{transform:translateY(100%) scale(0);opacity:0;}
+    10%{opacity:0.8;}
+    90%{opacity:0.3;}
+    100%{transform:translateY(-100vh) scale(1.5);opacity:0;}
+  }
+
+  .hero-tagline-top {
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.4);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-title {
+    position: relative;
+    margin-bottom: 16px;
+    line-height: 0.9;
+  }
+
+  .title-ott {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 18vw, 200px);
+    letter-spacing: -4px;
+    position: relative;
+    display: block;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .title-ott .letter-o1 { color: var(--purple); text-shadow: 0 0 80px rgba(107,47,217,0.6); }
+  .title-ott .letter-tt {
+    background: linear-gradient(180deg, var(--saffron) 0%, #fff 50%, var(--green) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* 3D extrude effect on letters */
+  .title-ott .letter-o1 {
+    display: inline-block;
+    animation: letterPop 0.8s ease 0.6s both, letterFloat 4s ease-in-out 1.4s infinite;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes letterPop {
+    0%{transform:scale(0) rotateY(-90deg);}
+    60%{transform:scale(1.1) rotateY(10deg);}
+    100%{transform:scale(1) rotateY(0deg);}
+  }
+  @keyframes letterFloat {
+    0%,100%{transform:translateY(0) rotateY(0deg);}
+    50%{transform:translateY(-12px) rotateY(5deg);}
+  }
+
+  .title-bharat {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(60px, 12vw, 130px);
+    display: block;
+    position: relative;
+    animation: fadeUp 1s ease 0.7s both;
+    letter-spacing: 8px;
+  }
+
+  .b-saffron { color: var(--saffron); }
+  .b-white { color: #FFFFFF; }
+  .b-green { color: var(--green); }
+
+  /* REAL ASHOKA CHAKRA */
+
+.bharat-chakra{
+
+  display:inline-block;
+
+  width:0.82em;
+  height:0.82em;
+
+  vertical-align:middle;
+
+  margin:0 6px;
+
+  position:relative;
+
+  background-image:url('Ashoka_Chakra.svg.png');
+
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+
+  filter:
+    drop-shadow(0 0 12px rgba(0,0,255,0.35))
+    drop-shadow(0 0 25px rgba(0,0,255,0.2));
+
+  animation:
+    chakraSpin 14s linear infinite,
+    chakraFloat 4s ease-in-out infinite;
+
+  transform-style:preserve-3d;
+
+}
+
+/* OUTER ENERGY RING */
+
+.bharat-chakra::before{
+
+  content:'';
+
+  position:absolute;
+
+  inset:-12%;
+
+  border-radius:50%;
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  animation:
+    chakraRing 6s linear infinite;
+
+}
+
+/* GLOW PULSE */
+
+.bharat-chakra::after{
+
+  content:'';
+
+  position:absolute;
+
+  inset:-18%;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0,0,255,0.15),
+      transparent 70%
+    );
+
+  z-index:-1;
+
+  animation:
+    pulseGlow 3s ease-in-out infinite;
+
+}
+
+/* SPIN */
+
+@keyframes chakraSpin{
+
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+/* FLOAT */
+
+@keyframes chakraFloat{
+
+  0%,100%{
+    transform:
+      translateY(0px)
+      scale(1);
+  }
+
+  50%{
+    transform:
+      translateY(-4px)
+      scale(1.04);
+  }
+
+}
+
+/* OUTER RING */
+
+@keyframes chakraRing{
+
+  from{
+    transform:rotate(0deg) scale(1);
+    opacity:0.4;
+  }
+
+  to{
+    transform:rotate(-360deg) scale(1.08);
+    opacity:0.1;
+  }
+
+}
+
+/* GLOW */
+
+@keyframes pulseGlow{
+
+  0%,100%{
+    opacity:0.4;
+    transform:scale(1);
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1.15);
+  }
+
+}
+
+  .hero-sub {
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: rgba(245,245,240,0.45);
+    margin-top: 24px;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  /* 3 pillars */
+  .pillars-row {
+    display: flex; gap: 32px;
+    margin-top: 48px;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+  .pillar {
+    padding: 10px 22px;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::before {
+    content:'';
+    position:absolute;inset:0;opacity:0;
+    transition: opacity 0.3s;
+    border-radius: 40px;
+  }
+  .pillar:hover::before{opacity:1;}
+  .pillar:hover{transform:translateY(-3px) scale(1.05);}
+  .p1{border:1px solid var(--saffron);color:var(--saffron);}
+  .p1::before{background:rgba(255,153,51,0.1);}
+  .p2{border:1px solid rgba(255,255,255,0.4);color:rgba(255,255,255,0.8);}
+  .p2::before{background:rgba(255,255,255,0.05);}
+  .p3{border:1px solid var(--green);color:var(--green);}
+  .p3::before{background:rgba(19,136,8,0.1);}
+
+  .scroll-hint {
+    margin-top: 64px;
+    animation: fadeUp 1s ease 1.5s both, bounce 2s ease-in-out 2.5s infinite;
+    color: rgba(245,245,240,0.3);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(180deg, var(--saffron), transparent);
+    animation: scrollLine 2s ease-in-out 2.5s infinite;
+  }
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+  @keyframes scrollLine{0%,100%{opacity:0.4;height:48px;}50%{opacity:1;height:64px;}}
+  @keyframes fadeUp{0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);}}
+
+  /* FLAG STRIPE DIVIDER */
+  .flag-stripe {
+    height: 4px;
+    background: linear-gradient(90deg, var(--saffron) 33.3%, #FFFFFF 33.3% 66.6%, var(--green) 66.6%);
+    position: relative;
+  }
+
+  /* ABOUT SECTION */
+  .section {
+    padding: 100px 48px;
+    position: relative;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    border: 1px solid rgba(255,153,51,0.3);
+    padding: 6px 16px;
+    border-radius: 40px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .section-title .accent { color: var(--saffron); }
+  .section-title .accent-green { color: var(--green); }
+  .section-title .accent-purple { color: var(--purple2); }
+
+  /* MISSION CARDS */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .mission-card {
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .mission-card::before {
+    content:'';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .mc1::before { background: linear-gradient(135deg, rgba(255,153,51,0.08), transparent); }
+  .mc2::before { background: linear-gradient(135deg, rgba(255,255,255,0.04), transparent); }
+  .mc3::before { background: linear-gradient(135deg, rgba(19,136,8,0.08), transparent); }
+  .mission-card:hover::before { opacity: 1; }
+  .mission-card:hover { transform: translateY(-4px); border-color: rgba(255,153,51,0.2); }
+
+  .mc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    opacity: 0.06;
+    position: absolute; top: 20px; right: 24px;
+  }
+  .mc-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  .mc-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .mc-subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(245,245,240,0.4);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .mc-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.55);
+  }
+  .mc1 .mc-title { color: var(--saffron); }
+  .mc2 .mc-title { color: rgba(245,245,240,0.9); }
+  .mc3 .mc-title { color: var(--green); }
+
+  /* SESSIONS SECTION */
+  .sessions-section {
+    padding: 100px 48px;
+    background: rgba(255,153,51,0.02);
+    border-top: 1px solid rgba(255,153,51,0.08);
+    border-bottom: 1px solid rgba(255,153,51,0.08);
+  }
+
+  .sessions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+  }
+
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .session-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+  }
+  .session-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(255,153,51,0.3);
+    background: rgba(255,153,51,0.04);
+  }
+  .session-card:hover .sc-play { opacity: 1; transform: scale(1); }
+  .session-card:hover .sc-thumb-overlay { opacity: 0.7; }
+
+  .sc-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sc-thumb-bg {
+    position: absolute; inset: 0;
+    opacity: 0.15;
+  }
+  .sc-thumb-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .sc-play {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--saffron);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.3s;
+    position: relative; z-index: 2;
+  }
+  .sc-play svg { margin-left: 4px; }
+
+  .sc-ep {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    opacity: 0.08;
+    position: absolute;
+    bottom: 8px; right: 12px;
+    line-height: 1;
+  }
+  .sc-pill {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,153,51,0.15);
+    color: var(--saffron);
+    border: 1px solid rgba(255,153,51,0.3);
+    z-index: 2;
+  }
+
+  .sc-body { padding: 16px; }
+  .sc-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: rgba(245,245,240,0.9);
+  }
+  .sc-meta {
+    display: flex; gap: 12px; align-items: center;
+    font-size: 12px;
+    color: rgba(245,245,240,0.35);
+    letter-spacing: 1px;
+  }
+  .sc-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(245,245,240,0.2); }
+
+  /* Category colors */
+  .cat-oj .sc-thumb-bg { background: radial-gradient(circle at 50% 50%, rgba(255,153,51,0.4), transparent 70%); }
+  .cat-tej .sc-thumb-bg { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2), transparent 70%); }
+  .cat-tap .sc-thumb-bg { background: radial-gradient(circle at 50% 50%, rgba(19,136,8,0.4), transparent 70%); }
+  .cat-oj .sc-pill { background: rgba(255,153,51,0.15); color: var(--saffron); border-color: rgba(255,153,51,0.3); }
+  .cat-tej .sc-pill { background: rgba(255,255,255,0.08); color: rgba(245,245,240,0.7); border-color: rgba(255,255,255,0.2); }
+  .cat-tap .sc-pill { background: rgba(19,136,8,0.15); color: var(--green); border-color: rgba(19,136,8,0.3); }
+
+  /* COUNTER SECTION */
+  .counter-section {
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 2px;
+    background: var(--dark);
+  }
+  .counter-item {
+    padding: 40px 24px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .counter-item::before {
+    content:'';
+    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:60%;height:2px;
+    background: linear-gradient(90deg, transparent, var(--saffron), transparent);
+    animation: scanLine 3s ease-in-out infinite;
+  }
+  .counter-item:nth-child(2)::before { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); }
+  .counter-item:nth-child(3)::before { background: linear-gradient(90deg, transparent, var(--green), transparent); }
+  .counter-item:nth-child(4)::before { background: linear-gradient(90deg, transparent, var(--purple2), transparent); }
+  @keyframes scanLine{0%,100%{opacity:0.3;width:20%;}50%{opacity:1;width:80%;}}
+
+  .counter-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .counter-item:nth-child(1) .counter-num { color: var(--saffron); }
+  .counter-item:nth-child(2) .counter-num { color: rgba(245,245,240,0.9); }
+  .counter-item:nth-child(3) .counter-num { color: var(--green); }
+  .counter-item:nth-child(4) .counter-num { color: var(--purple2); }
+  .counter-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.3);
+    margin-top: 8px;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'भारत';
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 300px;
+    position: absolute; top:50%; left:50%;
+    transform: translate(-50%,-50%);
+    opacity: 0.025;
+    pointer-events: none;
+    color: var(--saffron);
+    white-space: nowrap;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 48px;
+    background: var(--saffron);
+    color: var(--darker);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    border: none;
+  }
+  .cta-btn::before {
+    content:'';
+    position:absolute;left:-100%;top:0;
+    width:100%;height:100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: left 0.4s;
+  }
+  .cta-btn:hover::before { left: 150%; }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,153,51,0.3); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(245,245,240,0.25);
+    letter-spacing: 2px;
+  }
+  .flag-footer {
+    display: flex; gap: 2px;
+  }
+  .ff{width:16px;height:10px;border-radius:1px;}
+
+  /* Reveal animation for scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Filter tabs */
+  .filter-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+
+.session-card:hover .sc-thumb img{
+
+  transform:scale(1.08);
+
+  filter:
+    brightness(1.05)
+    contrast(1.05);
+
+}
+  .ftab {
+    padding: 7px 18px;
+    border-radius: 40px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(245,245,240,0.4);
+    cursor: pointer;
+    transition: all 0.25s;
+    background: none;
+  }
+  .ftab:hover, .ftab.active {
+    border-color: var(--saffron);
+    color: var(--saffron);
+    background: rgba(255,153,51,0.06);
+  }
+  .ftab.active-white { border-color: rgba(245,245,240,0.5); color: rgba(245,245,240,0.8); background: rgba(255,255,255,0.04); }
+  .ftab.active-green { border-color: var(--green); color: var(--green); background: rgba(19,136,8,0.06); }
+
+  /* View all btn */
+  .view-all {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: gap 0.3s;
+    cursor: none;
+  }
+  .view-all:hover { gap: 12px; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-wrap" href="#">
+    <div class="ott-logo-3d">
+      <div class="logo-inner">
+        <span class="logo-text-ott">OTT</span>
+        <div class="logo-chakra"></div>
+      </div>
+    </div>
+    <div class="logo-name">
+      <span class="logo-name-ott">OTT</span>
+      <span class="logo-name-bharat">Bharat</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#sessions">Sessions</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <p class="hero-tagline-top">ओजस्वी • तेजस्वी • तापस्वी</p>
+
+  <div class="hero-title">
+    <span class="title-ott">
+      <span class="letter-o1">O</span><span class="letter-tt">TT</span>
+    </span>
+    <span class="title-bharat">
+      <span class="b-saffron">भा</span><span class="bharat-chakra"></span><span class="b-white">र</span><span class="b-green">त</span>
+    </span>
+  </div>
+
+  <p class="hero-sub">A Mission for Powerful Bharat</p>
+
+  <div class="pillars-row">
+    <span class="pillar p1">ओजस्वी</span>
+    <span class="pillar p2">तेजस्वी</span>
+    <span class="pillar p3">तापस्वी</span>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="flag-stripe"></div>
+
+<!-- MISSION -->
+<section class="section" id="mission">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <span class="section-tag reveal">The Three Pillars</span>
+    <h2 class="section-title reveal reveal-delay-1">
+      <span class="accent">जागो,</span> उठो,<br>
+      <span class="accent-green">भारत</span> बनाओ
+    </h2>
+    <p class="reveal reveal-delay-2" style="font-size:16px;line-height:1.8;color:rgba(245,245,240,0.45);max-width:600px;margin:0 auto;">
+      Dr. ABK Sir's OTT mission transforms the youth of India — building sharp minds, powerful actions, and disciplined souls for a stronger Bharat.
+    </p>
+  </div>
+
+  <div class="mission-grid reveal" style="max-width:1100px;margin:60px auto 0;">
+    <div class="mission-card mc1">
+      <div class="mc-num">01</div>
+      <div class="mc-icon" style="color:var(--saffron)">◎</div>
+      <p class="mc-title">ओजस्वी</p>
+      <p class="mc-subtitle">Ojaswi — The Radiant</p>
+      <p class="mc-desc">Awakening the inner light of knowledge and wisdom. Building mental sharpness and intellectual power that can illuminate the path for Bharat.</p>
+    </div>
+    <div class="mission-card mc2">
+      <div class="mc-num">02</div>
+      <div class="mc-icon" style="color:rgba(255,255,255,0.7)">◈</div>
+      <p class="mc-title">तेजस्वी</p>
+      <p class="mc-subtitle">Tejaswi — The Energetic</p>
+      <p class="mc-desc">Channeling dynamic energy into decisive action. Transforming passive youth into active contributors who drive real change across the nation.</p>
+    </div>
+    <div class="mission-card mc3">
+      <div class="mc-num">03</div>
+      <div class="mc-icon" style="color:var(--green)">◆</div>
+      <p class="mc-title">तापस्वी</p>
+      <p class="mc-subtitle">Tapaswi — The Disciplined</p>
+      <p class="mc-desc">Forging unbreakable discipline through sacrifice and focus. Creating leaders of steel who can bear the weight of a nation's destiny.</p>
+    </div>
+  </div>
+</section>
+
+<div class="flag-stripe"></div>
+
+<!-- COUNTER -->
+<div class="counter-section" id="impact">
+  <div class="counter-item reveal">
+    <div class="counter-num" data-target="120000">0</div>
+    <div class="counter-label">OTTians Strong</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-1">
+    <div class="counter-num" data-target="28">0</div>
+    <div class="counter-label">States Covered</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-2">
+    <div class="counter-num" data-target="104">0</div>
+    <div class="counter-label">Sessions Delivered</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-3">
+    <div class="counter-num" data-target="5">0</div>
+    <div class="counter-label">Years of Mission</div>
+  </div>
+</div>
+
+<!-- SESSIONS -->
+<section class="sessions-section" id="sessions">
+  <div class="sessions-header reveal">
+    <div>
+      <span class="section-tag">YouTube Sessions</span>
+      <h2 class="section-title" style="margin-bottom:0">ABK Sir <span class="accent">Live</span><br><span class="accent-green">Sessions</span></h2>
+    </div>
+    <div style="text-align:right;">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="ftab active" data-cat="all">All</button>
+        <button class="ftab" data-cat="oj" style="">ओजस्वी</button>
+        <button class="ftab" data-cat="tej">तेजस्वी</button>
+        <button class="ftab" data-cat="tap">तापस्वी</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sessions-grid reveal" id="sessionsGrid"></div>
+
+  <div style="text-align:center;margin-top:48px;" class="reveal">
+    <a href="https://www.youtube.com/@OTTBharat-abksir" target="_blank" class="view-all">
+      View all sessions on YouTube <span>→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="join">
+  <span class="section-tag reveal">Join the Revolution</span>
+  <h2 class="section-title reveal reveal-delay-1" style="margin:16px 0 32px">
+    बनो <span class="accent">OTTian</span><br>
+    बदलो <span class="accent-green">Bharat</span>
+  </h2>
+  <p class="reveal reveal-delay-2" style="font-size:16px;color:rgba(245,245,240,0.4);max-width:500px;margin:0 auto 48px;line-height:1.8;">
+    Join thousands of young Indians who have chosen the path of OTT — Ojaswi, Tejaswi, Tapaswi.
+  </p>
+  <a href="https://www.youtube.com/@OTTBharat-abksir" target="_blank" class="cta-btn reveal reveal-delay-3">
+    <span>▶</span> Watch ABK Sir
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;color:rgba(245,245,240,0.4);">OTT BHARAT</span>
+    <span style="margin-left:16px;">— A Mission for Powerful Bharat</span>
+  </div>
+  <div class="flag-footer">
+    <div class="ff" style="background:var(--saffron)"></div>
+    <div class="ff" style="background:#FFFFFF"></div>
+    <div class="ff" style="background:var(--green)"></div>
+  </div>
+  <div>Made with pride by an OTTian</div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=(mx-6)+'px'; cur.style.top=(my-6)+'px';
+});
+function animRing(){
+  rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a,button,.pillar,.session-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2)';ring.style.transform='scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';});
+});
+
+// Particles
+const pc = document.getElementById('particles');
+const colors=['#FF9933','#138808','#6B2FD9','#FFFFFF'];
+for(let i=0;i<40;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};--dur:${6+Math.random()*8}s;animation-delay:${Math.random()*8}s;`;
+  pc.appendChild(p);
+}
+
+// Sessions data
+const sessions = [
+
+{
+  title:"Basics of sex education and brahmacharya! by ABK Sir",
+  cat:"oj",
+  ep:"LIVE",
+  dur:"1:26:46",
+  views:"146K",
+  link:"https://www.youtube.com/live/ntzqMIznYaQ?si=3JA0TXWEy1p8ObHM"
+},
+
+{
+  title:"Psychosomatic illness ! ABK sir ! OTT Bharat !",
+  cat:"tej",
+  ep:"LIVE",
+  dur:"1:28:26",
+  views:"134K",
+  link:"https://www.youtube.com/live/kbZ2C9Xm6YU?si=IQ6goM0E8Go-Asbg"
+},
+
+{
+  title:"1000 Powerful Lessons from Rahim by ABK Sir",
+  cat:"tap",
+  ep:"LIVE",
+  dur:"1:46:55",
+  views:"55K",
+  link:"https://www.youtube.com/live/qhyY8HRqgA0?si=Qx_HyVDywk-J6PEo"
+},
+
+{
+  title:"सम्भोग ध्यान समाधि और Osho by ABK Sir",
+  cat:"oj",
+  ep:"LIVE",
+  dur:"1:26:46",
+  views:"119K",
+  link:"https://www.youtube.com/live/jlDOlMlYhzo?si=muiKqyiMV6GpxuNZ"
+},
+
+{
+  title:"My 10 Goals For 2024 by ABK Sir",
+  cat:"tej",
+  ep:"LIVE",
+  dur:"37:51",
+  views:"42K",
+  link:"https://www.youtube.com/live/AL2qHkLqrr8?si=CW6QV256hoxaeQyH"
+},
+
+{
+  title:"Diet | Exercise | Energy | Performance Secrets",
+  cat:"tap",
+  ep:"LIVE",
+  dur:"1:04:36",
+  views:"355K",
+  link:"https://www.youtube.com/live/eoKNFISyFvI?si=dpWjj2pKRTgIKxQN"
+}
+
+];
+
+const catLabels = {oj:"ओजस्वी",tej:"तेजस्वी",tap:"तापस्वी"};
+
+function renderSessions(filter='all'){
+
+  const grid =
+    document.getElementById('sessionsGrid');
+
+  const filtered =
+    filter === 'all'
+    ? sessions
+    : sessions.filter(
+        s => s.cat === filter
+      );
+
+  grid.innerHTML =
+    filtered.map(s => `
+
+    <div class="session-card cat-${s.cat}"
+         onclick="window.open('${s.link}','_blank')">
+
+      <div class="sc-thumb">
+
+        <div class="sc-thumb-bg"></div>
+
+        <div class="sc-thumb-overlay"></div>
+
+        <div class="sc-play">
+
+          <svg width="16"
+               height="16"
+               viewBox="0 0 16 16"
+               fill="none">
+
+            <path d="M4 2l10 6-10 6V2z"
+                  fill="#080810"/>
+
+          </svg>
+
+        </div>
+
+        <span class="sc-pill">
+
+          ${catLabels[s.cat]}
+
+        </span>
+
+        <div class="sc-ep">
+
+          ▶
+
+        </div>
+
+      </div>
+
+      <div class="sc-body">
+
+        <p class="sc-title">
+
+          ${s.title}
+
+        </p>
+
+        <div class="sc-meta">
+
+          <span>${s.ep}</span>
+
+          <div class="sc-dot"></div>
+
+          <span>${s.dur}</span>
+
+          <div class="sc-dot"></div>
+
+          <span>${s.views} views</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `).join('');
+
+}
+
+function openYT(){ window.open('https://www.youtube.com/@OTTBharat-abksir','_blank'); }
+
+// Filter tabs
+document.querySelectorAll('.ftab').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active','active-white','active-green'));
+    const cat=this.dataset.cat;
+    if(cat==='oj') this.classList.add('active');
+    else if(cat==='tej') this.classList.add('active-white');
+    else if(cat==='tap') this.classList.add('active-green');
+    else this.classList.add('active');
+    renderSessions(cat);
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Counter animation
+function animateCounter(el){
+  const target=parseInt(el.dataset.target);
+  const suffix = target>=1000?'+':'';
+  const display = target>=1000 ? Math.round(target/1000)+'K' : target;
+  let start=0, duration=1800;
+  const step = ts=>{
+    if(!start) start=ts;
+    const p=Math.min((ts-start)/duration,1);
+    const ease = 1-Math.pow(1-p,4);
+    const val = Math.round(ease*target);
+    el.textContent = val>=1000 ? Math.round(val/1000)+'K'+suffix : val+suffix;
+    if(p<1) requestAnimationFrame(step);
+    else el.textContent = target>=1000 ? Math.round(target/1000)+'K+' : target+'+';
+  };
+  requestAnimationFrame(step);
+}
+const counterObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.counter-num[data-target]').forEach(el=>counterObs.observe(el));
+</script>
+</body>
+</html>
